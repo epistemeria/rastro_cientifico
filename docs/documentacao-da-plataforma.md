@@ -2,8 +2,8 @@
 
 **Produto:** Rastro Científico  
 **Edição documentada:** CNPq  
-**Versão de referência:** 0.4.2  
-**Situação:** versão candidata à homologação  
+**Versão de referência:** 0.4.3  
+**Situação:** versão 0.4.3 publicada no repositório principal  
 **Identificador dos repositórios:** `rastro_cientifico`
 
 ---
@@ -35,9 +35,9 @@ A plataforma busca contribuir para a transparência metodológica, a rastreabili
 
 A ferramenta foi concebida para pesquisadores, estudantes de pós-graduação, docentes e demais pessoas que precisem documentar a utilização de IA em atividades de pesquisa científica.
 
-A versão 0.4.2 corresponde exclusivamente à **Edição CNPq**. Sua configuração foi organizada para apoiar a documentação relacionada às diretrizes do Conselho Nacional de Desenvolvimento Científico e Tecnológico, observada a incidência das normas sobre cada agente e atividade.
+A versão 0.4.3 corresponde exclusivamente à **Edição CNPq**. Sua configuração foi organizada para apoiar a documentação relacionada às diretrizes do Conselho Nacional de Desenvolvimento Científico e Tecnológico, observada a incidência das normas sobre cada agente e atividade.
 
-Uma futura **Edição Geral** poderá contemplar pesquisadores de diferentes instituições e contextos, com recursos adicionais de documentação. Essa edição não integra a versão 0.4.2.
+Uma futura **Edição Geral** poderá contemplar pesquisadores de diferentes instituições e contextos, com recursos adicionais de documentação. Essa edição não integra a versão 0.4.3.
 
 ## 4. Edição CNPq
 
@@ -87,11 +87,11 @@ Essa organização permite descrever individualmente a finalidade e a etapa de c
 
 Permite cadastrar pesquisas que servirão de referência para os registros de utilização de IA.
 
-O cadastro contempla o título da pesquisa e informações complementares, como área do conhecimento e descrição.
+O cadastro contempla o título da pesquisa, o tipo de trabalho acadêmico e informações complementares, como área do conhecimento e descrição.
 
 ### 6.2. Registro de utilizações de IA
 
-Permite registrar cada utilização de IAG ou IAP e vinculá-la a uma pesquisa.
+Permite registrar cada utilização de IAG ou IAP e vinculá-la a uma pesquisa. A interface apresenta exemplos de finalidades conforme a fase da pesquisa e o tipo de IA selecionado, como apoio à descrição específica do uso.
 
 Os registros contemplam:
 
@@ -114,7 +114,7 @@ A plataforma reúne os registros associados a uma pesquisa e gera um rascunho co
 
 A declaração apresenta seções distintas para IAG e IAP. O texto também contempla a responsabilidade dos pesquisadores pelo conteúdo final e orienta a revisão humana antes da utilização.
 
-O usuário pode revisar e complementar o texto gerado.
+Antes de gerar a declaração, a interface solicita que o pesquisador indique como revisou o conteúdo gerado. O usuário pode revisar e complementar o texto gerado. Essa indicação não substitui a revisão efetiva nem certifica a qualidade do conteúdo.
 
 ### 6.4. Preservação de declarações históricas
 
@@ -172,7 +172,7 @@ Essa organização permite documentar o uso de IA sem exigir que o pesquisador r
 
 ## 9. Armazenamento e proteção das informações
 
-Na versão 0.4.2, os dados são armazenados localmente no navegador, por meio do IndexedDB.
+Na versão 0.4.3, os dados são armazenados localmente no navegador, por meio do IndexedDB.
 
 Características desse modelo:
 
@@ -223,8 +223,8 @@ O projeto prevê duas edições:
 
 | Edição | Objetivo | Situação |
 |---|---|---|
-| CNPq | Apoiar a documentação do uso de IA conforme as diretrizes aplicáveis do CNPq | Implementada na versão 0.4.2, candidata à homologação |
-| Geral | Oferecer documentação ampliada para pesquisadores de diferentes instituições e contextos | Planejada; não integra a versão 0.4.2 |
+| CNPq | Apoiar a documentação do uso de IA conforme as diretrizes aplicáveis do CNPq | Implementada na versão 0.4.3, candidata à homologação |
+| Geral | Oferecer documentação ampliada para pesquisadores de diferentes instituições e contextos | Planejada; não integra a versão 0.4.3 |
 
 As edições compartilham a proposta central do produto, mas poderão apresentar configurações, orientações e campos próprios.
 
@@ -232,9 +232,9 @@ As edições compartilham a proposta central do produto, mas poderão apresentar
 
 - **Produto:** Rastro Científico
 - **Edição:** CNPq
-- **Versão:** 0.4.2
+- **Versão:** 0.4.3
 - **Identificador do repositório:** `rastro_cientifico`
-- **Situação:** versão candidata à homologação funcional.
+- **Situação:** versão 0.4.3 publicada no repositório principal.
 - **Armazenamento:** local, no navegador.
 - **Formato de backup:** JSON.
 
