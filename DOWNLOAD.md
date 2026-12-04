@@ -1,18 +1,18 @@
 # Download do Rastro Científico
 
-**Versão homologada: 0.4.2 | Edição CNPq**
+**Versão do código: 0.4.3 | Edição CNPq**
 
 ## Baixar
 
 Acesse a página oficial de Releases do projeto:
 
-**[Baixar o Rastro Científico 0.4.2](https://github.com/rodrigonsf/rastro_cientifico/releases/tag/v0.4.2)**
+**[Baixar o Rastro Científico 0.4.3](https://github.com/rodrigonsf/rastro_cientifico/releases/tag/v0.4.3)**
 
-Na página da versão, consulte os arquivos e as instruções disponibilizados pelo projeto.
+Na página da versão, consulte os arquivos e as instruções disponibilizados pelo projeto. O pacote ZIP deverá estar anexado à seção **Assets** da Release para download direto.
 
 ## Como executar
 
-1. Baixe o pacote ZIP da versão 0.4.2.
+1. Baixe o pacote ZIP da versão 0.4.3, quando disponibilizado na Release.
 2. Extraia o conteúdo do arquivo.
 3. Abra o arquivo `index.html` no Google Chrome ou Microsoft Edge.
 4. A aplicação será executada localmente no navegador. Não é necessário instalar Node.js, npm, servidor ou realizar compilação.
@@ -35,4 +35,3 @@ Para transferir os dados entre computadores ou navegadores, utilize as funções
 ## Métricas de download
 
 Para que o GitHub contabilize downloads do pacote como ativo de uma Release, o arquivo ZIP precisa estar anexado à seção **Assets** da Release. Um link inserido no texto de descrição da Release não equivale a um ativo anexado.
-
