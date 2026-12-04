@@ -1,8 +1,8 @@
 # Rastro Científico
 
-**Edição CNPq | Versão 0.4.2**
+**Edição CNPq | Versão 0.4.3**
 
-<sub>⬇️ **[Baixar a versão 0.4.2](https://github.com/rodrigonsf/rastro_cientifico/releases/tag/v0.4.2)** · [Instruções de download](DOWNLOAD.md)</sub>
+<sub>⬇️ **[Baixar a versão 0.4.3](https://github.com/rodrigonsf/rastro_cientifico/releases/tag/v0.4.3)** · [Instruções de download](DOWNLOAD.md)</sub>
 
 Ferramenta de apoio ao registro e à documentação do uso de Inteligência Artificial Generativa (IAG) e Inteligência Artificial Preditiva (IAP) na pesquisa científica.
 
@@ -31,13 +31,14 @@ A versão distribuída é executada diretamente no navegador. Não exige instala
 
 ## Funcionalidades
 
-- Cadastro de pesquisas.
+- Cadastro de pesquisas e identificação do tipo de trabalho acadêmico.
 - Registro individual de utilizações de IAG e IAP.
 - Identificação de ferramenta, modelo e versão, quando conhecidos.
 - Registro da fase e da finalidade específica de cada utilização.
+- Exemplos de finalidade apresentados conforme a fase da pesquisa e o tipo de IA.
 - Registro de intervenção humana e procedimentos de verificação/validação.
 - Informação sobre treinamento de modelos nos registros de IAP.
-- Geração e revisão de declaração consolidada.
+- Geração de declaração com etapa de revisão do conteúdo antes da geração.
 - Preservação de declarações históricas.
 - Impressão ou salvamento de declarações em PDF pelo navegador.
 - Exportação e restauração de backup em JSON.
@@ -74,7 +75,7 @@ O projeto prevê duas edições:
 - **CNPq:** primeira edição implementada.
 - **Geral:** edição futura, com orientações adicionais para pesquisadores de diferentes instituições e contextos.
 
-A Edição Geral não integra a versão 0.4.2.
+A Edição Geral não integra a versão 0.4.3.
 
 ## Repositórios
 
@@ -85,8 +86,8 @@ A Edição Geral não integra a versão 0.4.2.
 
 - Produto: Rastro Científico
 - Edição: CNPq
-- Versão: 0.4.2
-- Situação: versão candidata à homologação ampliada.
+- Versão: 0.4.3
+- Situação: publicada no repositório principal; consulte a página de Releases para o pacote distribuível.
 - Aplicação: arquivo HTML independente.
 - Persistência: IndexedDB local.
 - Backup: JSON.
