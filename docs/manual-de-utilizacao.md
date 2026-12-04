@@ -1,6 +1,6 @@
 # Manual de utilização
 
-**Rastro Científico | Edição CNPq | Versão 0.4.2**
+**Rastro Científico | Edição CNPq | Versão 0.4.3**
 
 Este manual apresenta o caminho básico para utilizar o Rastro Científico. A ferramenta funciona diretamente no navegador e foi desenvolvida para registrar o uso de IA em pesquisas científicas.
 

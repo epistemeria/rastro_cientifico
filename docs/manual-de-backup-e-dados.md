@@ -1,6 +1,6 @@
 # Manual de backup e transferência de dados
 
-**Rastro Científico | Edição CNPq | Versão 0.4.2**
+**Rastro Científico | Edição CNPq | Versão 0.4.3**
 
 Este manual explica como proteger os registros armazenados no navegador e transferi-los para outro navegador ou computador.
 

@@ -1,5 +1,12 @@
 # Histórico de alterações
 
+## 0.4.3
+
+- Inclusão da identificação do tipo de trabalho acadêmico.
+- Inclusão de exemplos dinâmicos de finalidade conforme a fase da pesquisa e o tipo de IA.
+- Aprimoramento do fluxo de geração de declaração, com etapa de revisão do conteúdo.
+- Ajustes na navegação e na organização dos registros.
+
 ## 0.4.2
 
 - Consolidação da Edição CNPq em aplicação HTML independente.
@@ -12,4 +19,4 @@
 - Inclusão de aviso de escopo e responsabilidades.
 - Organização do referencial normativo como inventário preliminar sujeito a conferência oficial.
 
-Este histórico descreve a versão documentada neste repositório. Alterações posteriores devem receber registro próprio.
+Este histórico descreve as alterações de cada versão. Consulte a documentação correspondente à versão atualmente publicada.
