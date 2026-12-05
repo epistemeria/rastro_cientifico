@@ -1,6 +1,6 @@
 # Manual de backup e transferência de dados
 
-**Rastro Científico | Edição CNPq | Versão 0.4.3**
+**Rastro Científico | Edição CNPq | Versão 0.4.4**
 
 Este manual explica como proteger os registros armazenados no navegador e transferi-los para outro navegador ou computador.
 
@@ -25,7 +25,7 @@ Por isso, mantenha cópias de segurança fora do navegador.
 4. Aguarde o download do arquivo.
 5. Guarde o arquivo em local seguro, preferencialmente com uma segunda cópia em outro dispositivo ou serviço de armazenamento confiável.
 
-O arquivo JSON contém os dados exportados pela aplicação. Trate-o como um arquivo que pode conter informações da sua pesquisa e proteja seu acesso.
+O arquivo JSON contém pesquisas, utilizações de IA e declarações históricas. Trate-o como um arquivo que pode conter informações da sua pesquisa e proteja seu acesso. Trate-o como um arquivo que pode conter informações da sua pesquisa e proteja seu acesso.
 
 ## 3. Restaurar um backup
 
@@ -33,8 +33,9 @@ O arquivo JSON contém os dados exportados pela aplicação. Trate-o como um arq
 2. Acesse **Backup e dados**.
 3. Clique em **Restaurar backup**.
 4. Selecione o arquivo JSON exportado anteriormente.
-5. Aguarde a conclusão da operação.
-6. Confira as pesquisas, utilizações e declarações recuperadas.
+5. Leia o resumo de quantas pesquisas, utilizações e declarações serão importadas e a explicação sobre a mesclagem.
+6. Confirme a operação e aguarde a conclusão.
+7. Confira as pesquisas, utilizações e declarações recuperadas.
 
 Se a aplicação apresentar uma mensagem de erro, não descarte o arquivo de backup. Preserve-o e procure apoio antes de tentar procedimentos que possam sobrescrever dados.
 
@@ -78,4 +79,4 @@ Se os dados não aparecerem:
 4. Preserve o backup JSON mais recente.
 5. Tente restaurar o backup em uma base de teste ou em outro perfil, evitando sobrescrever a única cópia dos dados.
 
-O backup é a principal forma de transportar e recuperar os registros nesta versão da aplicação.
+O backup é a principal forma de transportar e recuperar os registros nesta versão da aplicação. A validação estrutural não garante que o conteúdo do backup seja verdadeiro, completo ou confiável; mantenha cópias de segurança e confira os registros após a restauração.

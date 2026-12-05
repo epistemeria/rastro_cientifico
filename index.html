@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#174b3e">
-<title>Rastro Científico · Edição CNPq 0.4.3</title>
+<title>Rastro Científico · Edição CNPq 0.4.4</title>
 <style>
-:root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#20312d;background:#f4f6f2;font-synthesis:none;text-rendering:optimizeLegibility}
+:root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#20312d;background:#f4f6f2;font-synthesis:none;text-rendering:optimizeLegibility;--card:#fff}
 *{box-sizing:border-box}body{margin:0;min-width:320px}button,input,select,textarea{font:inherit}
 :root{--green:#174b3e;--green2:#eaf2ed;--muted:#687872;--line:#dfe5df;--danger:#a33b35}
 .shell{max-width:1120px;margin:auto;padding:0 28px}.top{height:72px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
@@ -173,12 +173,12 @@ textarea{min-height:82px;resize:vertical}input:focus,select:focus,textarea:focus
 <div class="card">
 <h2>Backup dos seus dados</h2>
 <p class="muted">Os registros ficam armazenados neste navegador. Exporte cópias periódicas para evitar perda de informações.</p>
-<div class="notice">O backup contém os dados das pesquisas e utilizações registrados no Rastro Científico. Guarde o arquivo em local seguro, especialmente se houver informações sensíveis.</div>
+<div class="notice">O backup contém pesquisas, utilizações de IA e declarações históricas. A restauração valida os registros e mescla os dados: atualiza identificadores iguais, adiciona novos e preserva os registros locais ausentes no arquivo. Guarde o backup em local seguro.</div>
 <div class="actions"><button id="export" class="btn primary">Exportar backup JSON</button><button id="import-trigger" class="btn secondary">Restaurar backup</button><input id="import-file" class="hidden" type="file" accept=".json,application/json"></div>
 </div>
 <div class="card">
 <h2>Sobre esta versão</h2>
-<p class="muted"><span class="badge">Edição CNPq · 0.4.3</span></p>
+<p class="muted"><span class="badge">Edição CNPq · 0.4.4</span></p>
 <p class="muted">Esta edição permite cadastrar pesquisas, registrar utilizações de IAG e IAP, gerar rascunhos de declarações e preservar versões históricas. A declaração de IAG contempla ferramenta, versão quando disponível, etapa e finalidade específica. Para IAP, o sistema identifica se o projeto envolve treinamento de modelos, hipótese tratada no art. 9º da Portaria CNPq nº 3.004/2026. A geração é um rascunho revisável, não uma certificação de conformidade.</p>
 <div class="notice"><strong>Edição CNPq.</strong> Configurada para documentar as informações previstas nas Portarias CNPq nº 2.664/2026 e nº 3.004/2026, observada sua aplicação no que couber aos agentes e atividades abrangidos. A declaração gerada é um rascunho revisável e não certifica conformidade. Este protótipo não envia dados para servidores.</div>
 </div>
@@ -186,7 +186,7 @@ textarea{min-height:82px;resize:vertical}input:focus,select:focus,textarea:focus
 <section id="view-help" class="hidden">
 <div class="card guide">
 <h2>Como usar o Rastro Científico</h2>
-<p class="muted">Manual de utilização · Edição CNPq · Versão 0.4.3</p>
+<p class="muted">Manual de utilização · Edição CNPq · Versão 0.4.4</p>
 <p>Este guia explica como utilizar as funções da aplicação. Ele começa com o Rastro Científico já aberto e não trata de download ou instalação.</p>
 <h3>1. Conheça as áreas</h3>
 <ul>
@@ -260,7 +260,7 @@ textarea{min-height:82px;resize:vertical}input:focus,select:focus,textarea:focus
 <p><strong>Rodrigo:</strong> <a href="https://git.ufrj.br/rodrigonsf" target="_blank" rel="noopener noreferrer">GitLab</a></p>
 </div>
 </section>
-<footer class="footer"><span>Rastro Científico · Edição CNPq 0.4.3</span><span>Armazenamento local · sem conta ou sincronização</span></footer>
+<footer class="footer"><span>Rastro Científico · Edição CNPq 0.4.4</span><span>Armazenamento local · sem conta ou sincronização</span></footer>
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
 <script>
@@ -273,17 +273,30 @@ const $=id=>document.getElementById(id);
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>crypto.randomUUID?crypto.randomUUID():`${Date.now()}-${Math.random().toString(16).slice(2)}`;
 function toast(message){const el=$('toast');el.textContent=message;el.style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.style.display='none',2800);}
-function openDB(){return new Promise((resolve,reject)=>{if(!('indexedDB'in window)){reject(new Error('Este navegador não oferece suporte ao armazenamento local necessário.'));return;}const req=indexedDB.open(DB,VERSION);req.onupgradeneeded=()=>{const d=req.result;if(!d.objectStoreNames.contains('researches'))d.createObjectStore('researches',{keyPath:'id'});if(!d.objectStoreNames.contains('usages')){const s=d.createObjectStore('usages',{keyPath:'id'});s.createIndex('researchId','researchId',{unique:false});}if(!d.objectStoreNames.contains('declarations')){const s=d.createObjectStore('declarations',{keyPath:'id'});s.createIndex('researchId','researchId',{unique:false});}};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}
+function openDB(){return new Promise((resolve,reject)=>{if(!('indexedDB'in window)){reject(new Error('Este navegador não oferece suporte ao armazenamento local necessário.'));return;}const req=indexedDB.open(DB,VERSION);req.onupgradeneeded=()=>{const d=req.result;if(!d.objectStoreNames.contains('researches'))d.createObjectStore('researches',{keyPath:'id'});if(!d.objectStoreNames.contains('usages')){const s=d.createObjectStore('usages',{keyPath:'id'});s.createIndex('researchId','researchId',{unique:false});}if(!d.objectStoreNames.contains('declarations')){const s=d.createObjectStore('declarations',{keyPath:'id'});s.createIndex('researchId','researchId',{unique:false});}};req.onsuccess=()=>{const opened=req.result;opened.onversionchange=()=>{opened.close();toast('A versão do armazenamento foi alterada em outra aba. Recarregue esta página para continuar.');};resolve(opened);};req.onblocked=()=>reject(new Error('O banco de dados está sendo usado por outra aba. Feche as outras abas do Rastro Científico e tente novamente.'));req.onerror=()=>reject(req.error);});}
 function store(name,mode='readonly'){return db.transaction(name,mode).objectStore(name);}
 function all(name){return new Promise((resolve,reject)=>{const r=store(name).getAll();r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});}
 function put(name,value){return new Promise((resolve,reject)=>{const tx=db.transaction(name,'readwrite');tx.objectStore(name).put(value);tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error);});}
-function remove(name,id){return new Promise((resolve,reject)=>{const tx=db.transaction(name,'readwrite');tx.objectStore(name).delete(id);tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error);});}
+function remove(name,id){return new Promise((resolve,reject)=>{const tx=db.transaction(name,'readwrite');tx.objectStore(name).delete(id);tx.oncomplete=()=>resolve();tx.onabort=()=>reject(tx.error||new Error('Operação cancelada.'));tx.onerror=()=>reject(tx.error);});}
+function removeResearchAndUsages(id){return new Promise((resolve,reject)=>{const tx=db.transaction(['researches','usages'],'readwrite');const researchStore=tx.objectStore('researches');const usageStore=tx.objectStore('usages');const req=usageStore.getAll();req.onsuccess=()=>{for(const usage of req.result){if(usage.researchId===id)usageStore.delete(usage.id);}researchStore.delete(id);};tx.oncomplete=()=>resolve();tx.onabort=()=>reject(tx.error||new Error('Não foi possível excluir a pesquisa e suas utilizações.'));tx.onerror=()=>reject(tx.error||new Error('Falha ao excluir a pesquisa.'));});}
+function validateBackup(data){
+ if(!data||data.format!=='rastro-cientifico-backup'||data.schemaVersion!==1||!Array.isArray(data.researches)||!Array.isArray(data.usages)||!Array.isArray(data.declarations??[]))throw new Error('Formato de backup não reconhecido.');
+ const declarations=data.declarations??[];
+ const uniqueIds=(records,label)=>{const ids=new Set();for(const item of records){if(!item||typeof item!=='object'||Array.isArray(item)||typeof item.id!=='string'||!item.id.trim())throw new Error(`Registro inválido em ${label}: identificador ausente.`);if(ids.has(item.id))throw new Error(`Backup contém identificadores duplicados em ${label}.`);ids.add(item.id);}return ids;};
+ const researchIds=uniqueIds(data.researches,'pesquisas');
+ uniqueIds(data.usages,'utilizações');uniqueIds(declarations,'declarações');
+ for(const r of data.researches){if(typeof r.title!=='string'||!r.title.trim())throw new Error('Há pesquisa sem título válido no backup.');}
+ for(const u of data.usages){if(typeof u.researchId!=='string'||!researchIds.has(u.researchId))throw new Error('Há utilização vinculada a uma pesquisa ausente no backup.');if(!['IAG','IAP'].includes(u.aiType)||typeof u.tool!=='string'||typeof u.phase!=='string'||typeof u.purpose!=='string')throw new Error('Há utilização com campos obrigatórios inválidos no backup.');}
+ for(const d of declarations){if(typeof d.researchId!=='string'||typeof d.researchTitle!=='string'||typeof d.generatedAt!=='string'||!Array.isArray(d.snapshot??[]))throw new Error('Há declaração histórica com estrutura inválida no backup.');}
+ return {researches:data.researches,usages:data.usages,declarations};
+}
+function importBackupAtomically(records){return new Promise((resolve,reject)=>{const tx=db.transaction(['researches','usages','declarations'],'readwrite');for(const [name,items] of Object.entries(records)){const os=tx.objectStore(name);for(const item of items)os.put(item);}tx.oncomplete=()=>resolve();tx.onabort=()=>reject(tx.error||new Error('A restauração foi cancelada. Nenhum registro foi confirmado.'));tx.onerror=()=>reject(tx.error||new Error('Falha na transação de restauração.'));});}
 async function refresh(){
  const researches=await all('researches'), usages=await all('usages'), declarations=await all('declarations');
  $('research-list').innerHTML=researches.length?researches.sort((a,b)=>b.updatedAt.localeCompare(a.updatedAt)).map(r=>`<article class="item"><div><strong>${esc(r.title)}</strong><p>${esc(r.workType||'Tipo não informado')} · ${esc(r.field||'Área não informada')} · ${usages.filter(u=>u.researchId===r.id).length} utilização(ões)</p></div><div class="item-actions"><button class="btn ghost" data-edit-research="${esc(r.id)}">Editar</button><button class="btn danger" data-delete-research="${esc(r.id)}">Excluir</button></div></article>`).join(''):'<div class="empty">Nenhuma pesquisa cadastrada. Use o formulário para criar a primeira.</div>';
  $('usage-research').innerHTML='<option value="">Selecione uma pesquisa</option>'+researches.map(r=>`<option value="${esc(r.id)}">${esc(r.title)}</option>`).join('');
  $('declaration-research').innerHTML='<option value="">Selecione uma pesquisa</option>'+researches.map(r=>`<option value="${esc(r.id)}">${esc(r.title)}</option>`).join('');
- $('declaration-list').innerHTML=declarations.length?declarations.sort((a,b)=>b.generatedAt.localeCompare(a.generatedAt)).map(d=>`<article class="item"><div><strong>${esc(d.researchTitle)}</strong><p>Gerada em ${new Date(d.generatedAt).toLocaleString('pt-BR')} · ${d.snapshot.length} utilização(ões) registradas</p></div><div class="item-actions"><button class="btn ghost" data-view-declaration="${esc(d.id)}">Visualizar</button></div></article>`).join(''):'<div class="empty">Nenhuma declaração salva.</div>'; 
+ $('declaration-list').innerHTML=declarations.length?declarations.sort((a,b)=>b.generatedAt.localeCompare(a.generatedAt)).map(d=>`<article class="item"><div><strong>${esc(d.researchTitle)}</strong><p>Gerada em ${new Date(d.generatedAt).toLocaleString('pt-BR')} · ${d.snapshot?.length??0} utilização(ões) registradas</p></div><div class="item-actions"><button class="btn ghost" data-view-declaration="${esc(d.id)}">Visualizar</button></div></article>`).join(''):'<div class="empty">Nenhuma declaração salva.</div>'; 
  $('usage-list').innerHTML=usages.length?usages.sort((a,b)=>b.updatedAt.localeCompare(a.updatedAt)).map(u=>{const r=researches.find(x=>x.id===u.researchId);return `<article class="item"><div><strong>${esc(u.tool)} <span class="badge">${esc(u.aiType)}</span></strong><p>${esc(r?.title||'Pesquisa não encontrada')}<br>${esc(u.phase)} · ${esc(u.purpose)}</p></div><div class="item-actions"><button class="btn ghost" data-edit-usage="${esc(u.id)}">Editar</button><button class="btn danger" data-delete-usage="${esc(u.id)}">Excluir</button></div></article>`;}).join(''):'<div class="empty">Nenhuma utilização registrada. Cadastre uma pesquisa antes de registrar uma utilização.</div>';
 }
 const toolCatalog = {
@@ -472,12 +485,12 @@ $('usage-tool-select').addEventListener('change',()=>{
  if(!other)$('usage-tool-other').value='';
 });
 
-$('research-list').addEventListener('click',async e=>{const edit=e.target.dataset.editResearch,del=e.target.dataset.deleteResearch;if(edit){const r=(await all('researches')).find(x=>x.id===edit);if(!r)return;$('research-id').value=r.id;$('research-title').value=r.title;$('research-type').value=r.workType||'';$('research-field').value=r.field;$('research-description').value=r.description;$('research-form-title').textContent='Editar pesquisa';$('cancel-research').classList.remove('hidden');$('research-title').focus();}if(del){const uses=(await all('usages')).filter(u=>u.researchId===del);if(!confirm(`Excluir esta pesquisa${uses.length?' e suas '+uses.length+' utilizações':''}? Esta ação não pode ser desfeita.`))return;for(const u of uses)await remove('usages',u.id);await remove('researches',del);await refresh();toast('Pesquisa excluída.');}});
+$('research-list').addEventListener('click',async e=>{const edit=e.target.dataset.editResearch,del=e.target.dataset.deleteResearch;if(edit){const r=(await all('researches')).find(x=>x.id===edit);if(!r)return;$('research-id').value=r.id;$('research-title').value=r.title;$('research-type').value=r.workType||'';$('research-field').value=r.field;$('research-description').value=r.description;$('research-form-title').textContent='Editar pesquisa';$('cancel-research').classList.remove('hidden');$('research-title').focus();}if(del){const uses=(await all('usages')).filter(u=>u.researchId===del);if(!confirm(`Excluir esta pesquisa${uses.length?' e suas '+uses.length+' utilizações':''}? Esta ação não pode ser desfeita.`))return;try{await removeResearchAndUsages(del);await refresh();toast('Pesquisa e utilizações vinculadas excluídas.');}catch(err){alert('Não foi possível concluir a exclusão: '+err.message);}}});
 $('usage-list').addEventListener('click',async e=>{const edit=e.target.dataset.editUsage,del=e.target.dataset.deleteUsage;if(edit){const u=(await all('usages')).find(x=>x.id===edit);if(!u)return;$('usage-id').value=u.id;$('usage-research').value=u.researchId;$('usage-type').value=u.aiType;populateToolOptions(u.aiType,u.tool);$('usage-model').value=u.model;$('usage-version').value=u.version;$('usage-phase').value=u.phase;$('usage-purpose').value=u.purpose;$('usage-human').value=u.humanIntervention;$('usage-validation').value=u.validation;$('usage-iap-training').value=u.iapTraining||'unknown';updateIapTrainingVisibility();$('usage-form-title').textContent='Editar utilização de IA';$('cancel-usage').classList.remove('hidden');$('usage-tool-select').focus();}if(del){if(!confirm('Excluir este registro de utilização?'))return;await remove('usages',del);await refresh();toast('Utilização excluída.');}});
 document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b===btn));['research','usage','declarations','backup','help','about'].forEach(v=>$('view-'+v).classList.toggle('hidden',v!==btn.dataset.tab));}));
-$('export').addEventListener('click',async()=>{const payload={format:'rastro-cientifico-backup',schemaVersion:1,exportedAt:new Date().toISOString(),researches:await all('researches'),usages:await all('usages'),declarations:await all('declarations')};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=`rastro-cientifico-backup-${new Date().toISOString().slice(0,10)}.json`;a.click();URL.revokeObjectURL(url);toast('Backup exportado.');});
+$('export').addEventListener('click',async()=>{const payload={format:'rastro-cientifico-backup',schemaVersion:1,exportedAt:new Date().toISOString(),researches:await all('researches'),usages:await all('usages'),declarations:await all('declarations')};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=`rastro-cientifico-backup-${new Date().toISOString().slice(0,10)}.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Backup exportado.');});
 $('import-trigger').addEventListener('click',()=>$('import-file').click());
-$('import-file').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text());if(data.format!=='rastro-cientifico-backup'||data.schemaVersion!==1||!Array.isArray(data.researches)||!Array.isArray(data.usages)||!Array.isArray(data.declarations??[]))throw new Error('Formato de backup não reconhecido.');if(!confirm('A restauração adicionará ou atualizará registros com os mesmos identificadores. Deseja continuar?'))return;for(const r of data.researches)await put('researches',r);for(const u of data.usages)await put('usages',u);for(const d of (data.declarations??[]))await put('declarations',d);await refresh();toast('Backup restaurado.');}catch(err){alert('Não foi possível restaurar o arquivo: '+err.message);}finally{e.target.value='';}});
+$('import-file').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text());const records=validateBackup(data);const summary=`O arquivo contém ${records.researches.length} pesquisa(s), ${records.usages.length} utilização(ões) e ${records.declarations.length} declaração(ões).\n\nA restauração mescla os registros: identificadores iguais serão atualizados, novos serão adicionados e registros locais ausentes no arquivo serão preservados.\n\nDeseja continuar?`;if(!confirm(summary))return;await importBackupAtomically(records);await refresh();toast('Backup validado e restaurado.');}catch(err){alert('Não foi possível restaurar o arquivo. Nenhuma alteração parcial foi confirmada.\n\nDetalhe: '+err.message);}finally{e.target.value='';}});
 
 function composeDeclaration(research, usages, context, funder, review){
  const iag=usages.filter(u=>u.aiType==='IAG');
@@ -493,6 +506,7 @@ function composeDeclaration(research, usages, context, funder, review){
   if(u.model) lines.splice(1,0,`Modelo: ${u.model}`);
   if(u.humanIntervention) lines.push(`Intervenção humana informada: ${u.humanIntervention}`);
   if(u.validation) lines.push(`Procedimentos de verificação e validação informados: ${u.validation}`);
+  if(u.aiType==='IAP'){const status=u.iapTraining==='yes'?'Sim':u.iapTraining==='no'?'Não':'Não informado';lines.push(`Treinamento de modelo no projeto: ${status}`);}
   return lines.join('\n');
  };
  let text=`DECLARAÇÃO DE USO DE FERRAMENTAS DE INTELIGÊNCIA ARTIFICIAL\n\n`;
@@ -510,14 +524,10 @@ function composeDeclaration(research, usages, context, funder, review){
  }
  if(iap.length){
   text+=`\n2. UTILIZAÇÃO DE INTELIGÊNCIA ARTIFICIAL PREDITIVA (IAP)\n\n`;
-  if(iapTraining.length){
-   text+=`Foram registrados usos de IAP em projeto(s) que envolvem treinamento de modelos, conforme indicado nos registros a seguir.\n\n`;
-   text+=iapTraining.map(formatUsage).join('\n\n')+'\n';
-   text+=`\nA declaração formal do uso de IAP é apresentada em razão da hipótese de treinamento de modelos, nos termos do art. 9º da Portaria CNPq nº 3.004/2026.\n`;
-  } else {
-   text+=`Foram registrados usos de IAP. Nos registros, não foi indicada a existência de projeto envolvendo treinamento de modelos. A condição prevista no art. 9º da Portaria CNPq nº 3.004/2026 deve ser observada conforme as características efetivas do projeto.\n\n`;
-   text+=iap.map(formatUsage).join('\n\n')+'\n';
-  }
+  text+=`A indicação sobre treinamento de modelos é apresentada individualmente em cada registro. Confira se essa informação corresponde às características efetivas do projeto.\n\n`;
+  text+=iap.map(formatUsage).join('\n\n')+'\n';
+  if(iapTraining.length)text+=`\nPelo menos um registro de IAP foi marcado como envolvendo treinamento de modelos. A hipótese de declaração formal prevista no art. 9º da Portaria CNPq nº 3.004/2026 deve ser avaliada para o projeto e para as atividades efetivamente realizadas.\n`;
+  else text+=`\nNenhum registro foi marcado como envolvendo treinamento de modelos. Isso não substitui a conferência da condição efetiva do projeto e da incidência das orientações aplicáveis.\n`;
  }
  if(context.trim()) text+=`\n3. INFORMAÇÕES COMPLEMENTARES\n\n${context.trim()}\n`;
  text+=`\nRESPONSABILIDADE CIENTÍFICA\n\nOs pesquisadores permanecem responsáveis pelo conteúdo final do trabalho, incluindo afirmações factuais, citações, dados, referências e análises produzidos com auxílio de IAG. A validação final cabe aos autores e não pode ser delegada a ferramentas de IAG.\n`;
@@ -531,12 +541,13 @@ updateDeclarationGenerateState();
 $('generate-declaration').addEventListener('click',async()=>{
  const research=(await all('researches')).find(r=>r.id===$('declaration-research').value);
  if(!research){toast('Selecione uma pesquisa.');return;}
+ if(currentDraft){const previous=$('draft-text')?.value??currentDraft.text;const changed=previous!==currentDraft.text;if(!confirm(changed?'O rascunho atual contém edições que ainda não foram salvas. Gerar outro rascunho descartará essas alterações. Deseja continuar?':'Um rascunho já foi gerado e ainda não foi salvo. Deseja substituí-lo?'))return;currentDraft=null;}
  const usages=(await all('usages')).filter(u=>u.researchId===research.id);
  const funder=$('declaration-funder').value;
   const review=$('declaration-review').value;
   if(!['Revisei e ajustei','Reescrevi com palavras próprias','Conferi nas fontes originais'].includes(review)){toast('Revise o conteúdo gerado antes de gerar a declaração.');updateDeclarationGenerateState();return;}
   const result=composeDeclaration(research,usages,$('declaration-context').value,funder,review);
- currentDraft={id:uid(),researchId:research.id,researchTitle:research.title,generatedAt:new Date().toISOString(),normativeEdition:'CNPq - Portarias nº 2.664/2026 e nº 3.004/2026',templateVersion:'0.4.3',fundingAgency:funder,contentReview:review,sourceUsageIds:usages.map(u=>u.id),snapshot:structuredClone(usages),originalText:result.text,text:result.text};
+ currentDraft={id:uid(),researchId:research.id,researchTitle:research.title,generatedAt:new Date().toISOString(),normativeEdition:'CNPq - Portarias nº 2.664/2026 e nº 3.004/2026',templateVersion:'0.4.4',fundingAgency:funder,contentReview:review,contextText:$('declaration-context').value.trim(),sourceUsageIds:usages.map(u=>u.id),snapshot:structuredClone(usages),originalText:result.text,text:result.text};
  $('declaration-output').innerHTML=`<div class="notice"><strong>Rascunho gerado.</strong> ${result.counts.iag} registro(s) IAG e ${result.counts.iap} registro(s) IAP, dos quais ${result.counts.iapTraining} indicam treinamento de modelos. Revise integralmente o texto.</div><textarea id="draft-text" style="min-height:300px;margin-top:12px">${esc(result.text)}</textarea>`;
  $('declaration-actions').classList.remove('hidden');
 });
@@ -549,6 +560,7 @@ $('print-declaration').addEventListener('click',()=>{
 });
 $('save-declaration').addEventListener('click',async()=>{
  if(!currentDraft){toast('Gere uma declaração primeiro.');return;}
+ if($('declaration-research').value!==currentDraft.researchId||$('declaration-funder').value!==currentDraft.fundingAgency||$('declaration-review').value!==currentDraft.contentReview||$('declaration-context').value.trim()!==currentDraft.contextText){toast('Os dados de seleção mudaram após a geração. Confira e gere novamente antes de salvar.');return;}
  currentDraft.revisedText=$('draft-text')?.value??currentDraft.text;
  currentDraft.text=currentDraft.originalText??currentDraft.text;
  await put('declarations',currentDraft);

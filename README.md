@@ -1,8 +1,8 @@
 # Rastro Científico
 
-**Edição CNPq | Versão 0.4.3**
+**Edição CNPq | Versão 0.4.4 (candidata à homologação)**
 
-<sub>⬇️ **[Baixar a versão 0.4.3](https://github.com/rodrigonsf/rastro_cientifico/releases/tag/v0.4.3)** · [Instruções de download](DOWNLOAD.md)</sub>
+<sub>⬇️ **[Baixar a versão 0.4.3](https://github.com/epistemeria/rastro_cientifico/releases/tag/v0.4.3)** · [Instruções de download](DOWNLOAD.md)</sub>
 
 Ferramenta de apoio ao registro e à documentação do uso de Inteligência Artificial Generativa (IAG) e Inteligência Artificial Preditiva (IAP) na pesquisa científica.
 
@@ -27,7 +27,7 @@ Consulte o guia passo a passo para abrir a aplicação, cadastrar pesquisas, reg
 4. Cadastre uma pesquisa e registre cada ferramenta utilizada em um registro próprio.
 5. Gere, revise e salve a declaração correspondente.
 
-A versão distribuída é executada diretamente no navegador. Não exige instalação de Node.js, npm, servidor ou compilação.
+A versão estável atualmente publicada permanece a 0.4.3. A versão 0.4.4 está em branch de desenvolvimento e depende de revisão e homologação antes de ser publicada. A versão distribuída é executada diretamente no navegador. Não exige instalação de Node.js, npm, servidor ou compilação.
 
 ## Funcionalidades
 
@@ -75,19 +75,20 @@ O projeto prevê duas edições:
 - **CNPq:** primeira edição implementada.
 - **Geral:** edição futura, com orientações adicionais para pesquisadores de diferentes instituições e contextos.
 
-A Edição Geral não integra a versão 0.4.3.
+A Edição Geral não integra a versão 0.4.4.
 
 ## Repositórios
 
 - [GitLab](https://git.ufrj.br/rodrigonsf/rastro_cientifico)
-- [GitHub](https://github.com/rodrigonsf/rastro_cientifico)
+- [GitHub](https://github.com/epistemeria/rastro_cientifico)
 
 ## Versão
 
 - Produto: Rastro Científico
 - Edição: CNPq
-- Versão: 0.4.3
-- Situação: publicada no repositório principal; consulte a página de Releases para o pacote distribuível.
+- Versão em desenvolvimento: 0.4.4
+- Versão estável publicada: 0.4.3
+- Situação: 0.4.4 em homologação na branch `feature/melhorias-0.4.4`; ainda não publicada como Release.
 - Aplicação: arquivo HTML independente.
 - Persistência: IndexedDB local.
 - Backup: JSON.

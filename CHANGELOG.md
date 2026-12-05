@@ -1,5 +1,16 @@
 # Histórico de alterações
 
+## 0.4.4 (em homologação)
+
+- Corrige a composição da declaração de IAP para incluir todos os registros e indicar o estado de treinamento individualmente.
+- Valida a estrutura dos backups antes da restauração e verifica identificadores, campos essenciais e vínculos das utilizações.
+- Executa a restauração em uma única transação IndexedDB, evitando importações parciais.
+- Torna atômica a exclusão de uma pesquisa e de suas utilizações vinculadas.
+- Protege rascunhos não salvos contra substituição acidental e impede salvar quando os parâmetros de geração foram alterados.
+- Adia a revogação da URL temporária após exportar o backup.
+- Trata a mudança de versão do banco de dados em outras abas e corrige a variável CSS dos exemplos de finalidade.
+- Atualiza os avisos e a documentação de backup, incluindo as declarações históricas.
+
 ## 0.4.3
 
 - Inclusão da identificação do tipo de trabalho acadêmico.
