@@ -243,7 +243,7 @@ A documentação funcional não substitui a documentação técnica do código-f
 ## 14. Repositórios do projeto
 
 - [GitLab](https://git.ufrj.br/rodrigonsf/rastro_cientifico)
-- [GitHub](https://github.com/rodrigonsf/rastro_cientifico)
+- [GitHub](https://github.com/epistemeria/rastro_cientifico)
 
 ## 15. Documentos relacionados
 
