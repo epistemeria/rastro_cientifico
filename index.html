@@ -20,6 +20,7 @@ h1{font-size:34px;letter-spacing:-.04em;margin:0 0 9px}h1 em{font-family:Georgia
 .tab.active{background:var(--green);border-color:var(--green);color:#fff;font-weight:700}
 .tab:focus-visible{outline:3px solid #9bbcac;outline-offset:2px}
 .layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(270px,.8fr);gap:18px;align-items:start}
+.guide{max-width:900px;margin:0 auto;line-height:1.7}.guide h2{margin-bottom:8px}.guide h3{font-size:15px;margin:24px 0 7px;color:var(--green)}.guide p,.guide li{font-size:13px;line-height:1.7}.guide ul,.guide ol{padding-left:22px}.guide li{margin:5px 0}.guide code{background:#f0f3f0;padding:2px 5px;border-radius:4px}.guide a{color:var(--green);font-weight:650}
 .card{background:white;border:1px solid var(--line);border-radius:13px;padding:22px;box-shadow:0 6px 22px #20312d08}
 .card h2{font-size:18px;margin:0 0 5px}.muted{color:var(--muted);font-size:12px;line-height:1.55}.field{margin-top:15px}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:6px}
 input,select,textarea{width:100%;border:1px solid #cfd9d2;border-radius:8px;background:#fff;color:#20312d;padding:11px 12px;outline-color:var(--green);font-size:13px}
@@ -69,6 +70,7 @@ textarea{min-height:82px;resize:vertical}input:focus,select:focus,textarea:focus
 <button class="tab" data-tab="usage">Utilizações de IA</button>
 <button class="tab" data-tab="declarations">Declarações</button>
 <button class="tab" data-tab="backup">Backup e dados</button>
+<button class="tab" data-tab="help">Como usar</button>
 <button class="tab" data-tab="about">Sobre</button>
 </nav>
 
@@ -179,6 +181,83 @@ textarea{min-height:82px;resize:vertical}input:focus,select:focus,textarea:focus
 <p class="muted"><span class="badge">Edição CNPq · 0.4.3</span></p>
 <p class="muted">Esta edição permite cadastrar pesquisas, registrar utilizações de IAG e IAP, gerar rascunhos de declarações e preservar versões históricas. A declaração de IAG contempla ferramenta, versão quando disponível, etapa e finalidade específica. Para IAP, o sistema identifica se o projeto envolve treinamento de modelos, hipótese tratada no art. 9º da Portaria CNPq nº 3.004/2026. A geração é um rascunho revisável, não uma certificação de conformidade.</p>
 <div class="notice"><strong>Edição CNPq.</strong> Configurada para documentar as informações previstas nas Portarias CNPq nº 2.664/2026 e nº 3.004/2026, observada sua aplicação no que couber aos agentes e atividades abrangidos. A declaração gerada é um rascunho revisável e não certifica conformidade. Este protótipo não envia dados para servidores.</div>
+</div>
+</section>
+<section id="view-help" class="hidden">
+<div class="card guide">
+<h2>Como usar o Rastro Científico</h2>
+<p class="muted">Manual de utilização · Edição CNPq · Versão 0.4.3</p>
+<p>Este guia apresenta o caminho básico para registrar o uso de Inteligência Artificial em pesquisas científicas. A aplicação funciona diretamente no navegador e mantém os dados neste dispositivo.</p>
+<h3>1. Abrir a aplicação</h3>
+<p>Baixe e extraia o pacote da aplicação. Abra o arquivo <code>index.html</code> em um navegador moderno, como Chrome, Edge, Firefox ou Safari. Não é necessário instalar programas adicionais.</p>
+<h3>2. Conhecer as áreas da aplicação</h3>
+<ul>
+<li><strong>Pesquisas:</strong> cadastro e consulta dos trabalhos científicos.</li>
+<li><strong>Utilizações de IA:</strong> registro das ferramentas de IA utilizadas em cada pesquisa.</li>
+<li><strong>Declarações:</strong> geração, revisão e preservação de declarações.</li>
+<li><strong>Backup e dados:</strong> exportação e restauração das informações.</li>
+<li><strong>Como usar:</strong> consulta a este manual.</li>
+<li><strong>Sobre:</strong> informações sobre o projeto e a versão da aplicação.</li>
+</ul>
+<h3>3. Cadastrar uma pesquisa</h3>
+<ol>
+<li>Acesse <strong>Pesquisas</strong>.</li>
+<li>Informe o título da pesquisa, campo obrigatório.</li>
+<li>Opcionalmente, informe o tipo de trabalho acadêmico, a área do conhecimento e uma descrição.</li>
+<li>Clique em <strong>Salvar pesquisa</strong> e confira se ela aparece na listagem.</li>
+</ol>
+<p>Cadastre uma pesquisa para cada trabalho científico que deseja documentar. As utilizações de IA serão associadas à pesquisa correspondente.</p>
+<h3>4. Registrar uma utilização de IA</h3>
+<ol>
+<li>Acesse <strong>Utilizações de IA</strong> e selecione a pesquisa relacionada.</li>
+<li>Escolha o tipo de IA: <strong>IAG</strong> (Inteligência Artificial Generativa) ou <strong>IAP</strong> (Inteligência Artificial Preditiva).</li>
+<li>Selecione a ferramenta. Se escolher <strong>Outros</strong>, informe o nome no campo específico.</li>
+<li>Informe o modelo e a versão, quando conhecidos.</li>
+<li>Selecione a fase da pesquisa e descreva a finalidade específica da utilização.</li>
+<li>Se desejar, registre a intervenção humana e os procedimentos de verificação e validação.</li>
+<li>Para IAP, responda se o projeto envolve treinamento de modelo. Se não souber, mantenha <strong>Não informado</strong>.</li>
+<li>Clique em <strong>Salvar utilização</strong>.</li>
+</ol>
+<div class="notice"><strong>Uma ferramenta por registro.</strong> Se a mesma pesquisa utilizar ferramentas diferentes, crie registros separados, vinculados à mesma pesquisa. Classifique a utilização pela atividade efetivamente realizada, não apenas pelo nome comercial da plataforma.</div>
+<h3>5. Gerar uma declaração</h3>
+<ol>
+<li>Acesse <strong>Declarações</strong> e selecione a pesquisa.</li>
+<li>Preencha, se necessário, a agência de fomento e o contexto adicional.</li>
+<li>Indique que revisou o conteúdo gerado. A geração fica indisponível enquanto a revisão não estiver concluída.</li>
+<li>Clique em <strong>Gerar rascunho</strong> e leia todo o texto apresentado.</li>
+<li>Confira ferramentas, versões, etapas e finalidades. Corrija ou complemente o texto quando necessário.</li>
+</ol>
+<p>A declaração é um rascunho para revisão humana. A ferramenta não confirma se as informações estão corretas nem se o documento atende a todas as exigências da instituição, do programa ou do periódico.</p>
+<h3>6. Salvar uma versão histórica</h3>
+<ol>
+<li>Depois de revisar a declaração, clique em <strong>Salvar versão histórica</strong>.</li>
+<li>Confira se ela aparece na área de declarações salvas.</li>
+<li>Consulte posteriormente o texto preservado. Alterações nos registros de utilização não atualizam declarações históricas.</li>
+</ol>
+<p>Se precisar de uma nova declaração, gere e salve uma nova versão.</p>
+<h3>7. Imprimir ou salvar em PDF</h3>
+<ol>
+<li>Na prévia da declaração, clique em <strong>Imprimir / salvar em PDF</strong>.</li>
+<li>Na janela de impressão do navegador, selecione uma impressora ou <strong>Salvar como PDF</strong>.</li>
+<li>Confira a prévia, as margens e o número de páginas antes de salvar.</li>
+</ol>
+<h3>8. Fazer backup dos dados</h3>
+<ol>
+<li>Acesse <strong>Backup e dados</strong>.</li>
+<li>Clique em <strong>Exportar backup JSON</strong> para baixar uma cópia dos registros.</li>
+<li>Para recuperar dados, use <strong>Restaurar backup</strong> e selecione o arquivo JSON anteriormente exportado.</li>
+</ol>
+<div class="notice">Os dados ficam armazenados localmente no navegador, por meio do IndexedDB. Não há conta de usuário nem sincronização em nuvem. Faça backups periódicos e guarde os arquivos em local seguro. O armazenamento local não equivale a criptografia.</div>
+<h3>9. Boas práticas e limites</h3>
+<ul>
+<li>Registre cada ferramenta separadamente e informe a versão quando estiver disponível.</li>
+<li>Descreva a finalidade de forma específica e registre apenas informações verdadeiras.</li>
+<li>Revise referências, dados, afirmações e análises produzidas com auxílio de IA.</li>
+<li>Não delegue a validação final do conteúdo a outra ferramenta de IA.</li>
+<li>Evite inserir dados pessoais, sigilosos ou confidenciais desnecessários.</li>
+</ul>
+<p>O Rastro Científico não executa ferramentas de IA, não verifica automaticamente as respostas, não detecta plágio, não apura infrações e não certifica conformidade normativa. A responsabilidade pelo conteúdo final permanece com os pesquisadores. Consulte as normas oficiais e as orientações institucionais aplicáveis à sua pesquisa.</p>
+<p class="muted">Consulte também o <a href="https://github.com/epistemeria/rastro_cientifico/blob/main/docs/manual-de-utilizacao.md" target="_blank" rel="noopener noreferrer">manual completo no GitHub</a>.</p>
 </div>
 </section>
 <section id="view-about" class="hidden">
@@ -408,7 +487,7 @@ $('usage-tool-select').addEventListener('change',()=>{
 
 $('research-list').addEventListener('click',async e=>{const edit=e.target.dataset.editResearch,del=e.target.dataset.deleteResearch;if(edit){const r=(await all('researches')).find(x=>x.id===edit);if(!r)return;$('research-id').value=r.id;$('research-title').value=r.title;$('research-type').value=r.workType||'';$('research-field').value=r.field;$('research-description').value=r.description;$('research-form-title').textContent='Editar pesquisa';$('cancel-research').classList.remove('hidden');$('research-title').focus();}if(del){const uses=(await all('usages')).filter(u=>u.researchId===del);if(!confirm(`Excluir esta pesquisa${uses.length?' e suas '+uses.length+' utilizações':''}? Esta ação não pode ser desfeita.`))return;for(const u of uses)await remove('usages',u.id);await remove('researches',del);await refresh();toast('Pesquisa excluída.');}});
 $('usage-list').addEventListener('click',async e=>{const edit=e.target.dataset.editUsage,del=e.target.dataset.deleteUsage;if(edit){const u=(await all('usages')).find(x=>x.id===edit);if(!u)return;$('usage-id').value=u.id;$('usage-research').value=u.researchId;$('usage-type').value=u.aiType;populateToolOptions(u.aiType,u.tool);$('usage-model').value=u.model;$('usage-version').value=u.version;$('usage-phase').value=u.phase;$('usage-purpose').value=u.purpose;$('usage-human').value=u.humanIntervention;$('usage-validation').value=u.validation;$('usage-iap-training').value=u.iapTraining||'unknown';updateIapTrainingVisibility();$('usage-form-title').textContent='Editar utilização de IA';$('cancel-usage').classList.remove('hidden');$('usage-tool-select').focus();}if(del){if(!confirm('Excluir este registro de utilização?'))return;await remove('usages',del);await refresh();toast('Utilização excluída.');}});
-document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b===btn));['research','usage','declarations','backup','about'].forEach(v=>$('view-'+v).classList.toggle('hidden',v!==btn.dataset.tab));}));
+document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b===btn));['research','usage','declarations','backup','help','about'].forEach(v=>$('view-'+v).classList.toggle('hidden',v!==btn.dataset.tab));}));
 $('export').addEventListener('click',async()=>{const payload={format:'rastro-cientifico-backup',schemaVersion:1,exportedAt:new Date().toISOString(),researches:await all('researches'),usages:await all('usages'),declarations:await all('declarations')};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=`rastro-cientifico-backup-${new Date().toISOString().slice(0,10)}.json`;a.click();URL.revokeObjectURL(url);toast('Backup exportado.');});
 $('import-trigger').addEventListener('click',()=>$('import-file').click());
 $('import-file').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text());if(data.format!=='rastro-cientifico-backup'||data.schemaVersion!==1||!Array.isArray(data.researches)||!Array.isArray(data.usages)||!Array.isArray(data.declarations??[]))throw new Error('Formato de backup não reconhecido.');if(!confirm('A restauração adicionará ou atualizará registros com os mesmos identificadores. Deseja continuar?'))return;for(const r of data.researches)await put('researches',r);for(const u of data.usages)await put('usages',u);for(const d of (data.declarations??[]))await put('declarations',d);await refresh();toast('Backup restaurado.');}catch(err){alert('Não foi possível restaurar o arquivo: '+err.message);}finally{e.target.value='';}});
