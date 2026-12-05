@@ -3,7 +3,7 @@
 **Produto:** Rastro Científico  
 **Edição documentada:** CNPq  
 **Versão de referência:** 0.4.4  
-**Situação:** versão 0.4.4 candidata à homologação na branch `feature/melhorias-0.4.4`; versão estável publicada: 0.4.3  
+**Situação:** versão 0.4.4 integrada à branch principal (`main`); publicação da Release pendente. Última versão publicada: 0.4.3  
 **Identificador dos repositórios:** `rastro_cientifico`
 
 ---
@@ -223,7 +223,7 @@ O projeto prevê duas edições:
 
 | Edição | Objetivo | Situação |
 |---|---|---|
-| CNPq | Apoiar a documentação do uso de IA conforme as diretrizes aplicáveis do CNPq | Implementada na versão 0.4.4, candidata à homologação |
+| CNPq | Apoiar a documentação do uso de IA conforme as diretrizes aplicáveis do CNPq | Implementada na versão 0.4.4, integrada à `main` |
 | Geral | Oferecer documentação ampliada para pesquisadores de diferentes instituições e contextos | Planejada; não integra a versão 0.4.4 |
 
 As edições compartilham a proposta central do produto, mas poderão apresentar configurações, orientações e campos próprios.
@@ -234,7 +234,7 @@ As edições compartilham a proposta central do produto, mas poderão apresentar
 - **Edição:** CNPq
 - **Versão:** 0.4.4
 - **Identificador do repositório:** `rastro_cientifico`
-- **Situação:** versão 0.4.4 candidata à homologação na branch `feature/melhorias-0.4.4`; a versão estável publicada permanece 0.4.3.
+- **Situação:** versão 0.4.4 integrada à branch principal (`main`); publicação da Release pendente. A última versão publicada permanece 0.4.3.
 - **Armazenamento:** local, no navegador.
 - **Formato de backup:** JSON.
 
