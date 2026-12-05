@@ -2,8 +2,8 @@
 
 **Produto:** Rastro Científico  
 **Edição documentada:** CNPq  
-**Versão de referência:** 0.4.3  
-**Situação:** versão 0.4.3 publicada no repositório principal  
+**Versão de referência:** 0.4.4  
+**Situação:** versão 0.4.4 candidata à homologação na branch `feature/melhorias-0.4.4`; versão estável publicada: 0.4.3  
 **Identificador dos repositórios:** `rastro_cientifico`
 
 ---
@@ -35,9 +35,9 @@ A plataforma busca contribuir para a transparência metodológica, a rastreabili
 
 A ferramenta foi concebida para pesquisadores, estudantes de pós-graduação, docentes e demais pessoas que precisem documentar a utilização de IA em atividades de pesquisa científica.
 
-A versão 0.4.3 corresponde exclusivamente à **Edição CNPq**. Sua configuração foi organizada para apoiar a documentação relacionada às diretrizes do Conselho Nacional de Desenvolvimento Científico e Tecnológico, observada a incidência das normas sobre cada agente e atividade.
+A versão 0.4.4 corresponde exclusivamente à **Edição CNPq**. Sua configuração foi organizada para apoiar a documentação relacionada às diretrizes do Conselho Nacional de Desenvolvimento Científico e Tecnológico, observada a incidência das normas sobre cada agente e atividade.
 
-Uma futura **Edição Geral** poderá contemplar pesquisadores de diferentes instituições e contextos, com recursos adicionais de documentação. Essa edição não integra a versão 0.4.3.
+Uma futura **Edição Geral** poderá contemplar pesquisadores de diferentes instituições e contextos, com recursos adicionais de documentação. Essa edição não integra a versão 0.4.4.
 
 ## 4. Edição CNPq
 
@@ -112,7 +112,7 @@ Os campos de intervenção humana e verificação/validação permitem documenta
 
 A plataforma reúne os registros associados a uma pesquisa e gera um rascunho consolidado de declaração de uso de IA.
 
-A declaração apresenta seções distintas para IAG e IAP. O texto também contempla a responsabilidade dos pesquisadores pelo conteúdo final e orienta a revisão humana antes da utilização.
+A declaração apresenta seções distintas para IAG e IAP. Na versão 0.4.4, todos os registros de IAP são incluídos, com a indicação de treinamento de modelos em cada registro. O texto também contempla a responsabilidade dos pesquisadores pelo conteúdo final e orienta a revisão humana antes da utilização.
 
 Antes de gerar a declaração, a interface solicita que o pesquisador indique como revisou o conteúdo gerado. O usuário pode revisar e complementar o texto gerado. Essa indicação não substitui a revisão efetiva nem certifica a qualidade do conteúdo.
 
@@ -132,7 +132,7 @@ A conferência do documento final e de sua adequação às regras do destinatár
 
 ### 6.6. Backup e restauração
 
-A plataforma permite exportar os dados em arquivo JSON e restaurar esse arquivo em outra instalação da aplicação ou em outro navegador.
+A plataforma permite exportar os dados em arquivo JSON e restaurar esse arquivo em outra instalação da aplicação ou em outro navegador. Na versão 0.4.4, a restauração valida a estrutura dos registros e seus vínculos antes de gravá-los em uma única transação IndexedDB. A operação é uma mesclagem: atualiza registros com identificadores iguais, adiciona novos registros e preserva os registros locais que não constam no backup.
 
 O backup é o meio de transferência dos registros entre navegadores, perfis ou computadores nesta edição.
 
@@ -172,7 +172,7 @@ Essa organização permite documentar o uso de IA sem exigir que o pesquisador r
 
 ## 9. Armazenamento e proteção das informações
 
-Na versão 0.4.3, os dados são armazenados localmente no navegador, por meio do IndexedDB.
+Na versão 0.4.4, os dados são armazenados localmente no navegador, por meio do IndexedDB.
 
 Características desse modelo:
 
@@ -182,7 +182,7 @@ Características desse modelo:
 - não transfere automaticamente os dados para outro navegador ou computador;
 - utiliza arquivos JSON para exportação e restauração.
 
-A aplicação foi concebida para não enviar automaticamente os registros a servidores externos. O usuário deve, ainda assim, proteger o dispositivo, o perfil do navegador e os arquivos de backup.
+A aplicação foi concebida para não enviar automaticamente os registros a servidores externos. O carregamento de recursos externos, quando existente, pode gerar requisições próprias do navegador, sem que isso signifique transmissão dos registros armazenados. O usuário deve, ainda assim, proteger o dispositivo, o perfil do navegador e os arquivos de backup.
 
 O armazenamento local não elimina os deveres relativos à proteção de dados pessoais, à confidencialidade, ao sigilo e às regras institucionais. Não insira na ferramenta informações sigilosas, confidenciais ou dados pessoais desnecessários.
 
@@ -223,8 +223,8 @@ O projeto prevê duas edições:
 
 | Edição | Objetivo | Situação |
 |---|---|---|
-| CNPq | Apoiar a documentação do uso de IA conforme as diretrizes aplicáveis do CNPq | Implementada na versão 0.4.3, candidata à homologação |
-| Geral | Oferecer documentação ampliada para pesquisadores de diferentes instituições e contextos | Planejada; não integra a versão 0.4.3 |
+| CNPq | Apoiar a documentação do uso de IA conforme as diretrizes aplicáveis do CNPq | Implementada na versão 0.4.4, candidata à homologação |
+| Geral | Oferecer documentação ampliada para pesquisadores de diferentes instituições e contextos | Planejada; não integra a versão 0.4.4 |
 
 As edições compartilham a proposta central do produto, mas poderão apresentar configurações, orientações e campos próprios.
 
@@ -232,9 +232,9 @@ As edições compartilham a proposta central do produto, mas poderão apresentar
 
 - **Produto:** Rastro Científico
 - **Edição:** CNPq
-- **Versão:** 0.4.3
+- **Versão:** 0.4.4
 - **Identificador do repositório:** `rastro_cientifico`
-- **Situação:** versão 0.4.3 publicada no repositório principal.
+- **Situação:** versão 0.4.4 candidata à homologação na branch `feature/melhorias-0.4.4`; a versão estável publicada permanece 0.4.3.
 - **Armazenamento:** local, no navegador.
 - **Formato de backup:** JSON.
 
