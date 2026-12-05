@@ -2,7 +2,7 @@
 
 **Edição CNPq | Versão 0.4.4**
 
-Este manual explica como utilizar as funções disponíveis no Rastro Científico 0.4.4. Ele começa com a aplicação já aberta e não trata de download, instalação ou extração de arquivos.
+Este manual corresponde ao código 0.4.4 integrado à branch principal. A versão 0.4.4 ainda aguarda publicação como Release; até lá, o pacote distribuído oficialmente é o 0.4.3. O guia começa com a aplicação já aberta e não trata de download, instalação ou extração de arquivos.
 
 O Rastro Científico organiza pesquisas, registra utilizações de Inteligência Artificial Generativa (IAG) e Inteligência Artificial Preditiva (IAP), prepara rascunhos de declarações e preserva versões históricas. Os dados são mantidos no armazenamento local do navegador.
 
