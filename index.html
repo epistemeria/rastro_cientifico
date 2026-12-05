@@ -187,76 +187,63 @@ textarea{min-height:82px;resize:vertical}input:focus,select:focus,textarea:focus
 <div class="card guide">
 <h2>Como usar o Rastro Científico</h2>
 <p class="muted">Manual de utilização · Edição CNPq · Versão 0.4.3</p>
-<p>Este guia apresenta o caminho básico para registrar o uso de Inteligência Artificial em pesquisas científicas. A aplicação funciona diretamente no navegador e mantém os dados neste dispositivo.</p>
-<h3>1. Abrir a aplicação</h3>
-<p>Baixe e extraia o pacote da aplicação. Abra o arquivo <code>index.html</code> em um navegador moderno, como Chrome, Edge, Firefox ou Safari. Não é necessário instalar programas adicionais.</p>
-<h3>2. Conhecer as áreas da aplicação</h3>
+<p>Este guia explica como utilizar as funções da aplicação. Ele começa com o Rastro Científico já aberto e não trata de download ou instalação.</p>
+<h3>1. Conheça as áreas</h3>
 <ul>
-<li><strong>Pesquisas:</strong> cadastro e consulta dos trabalhos científicos.</li>
-<li><strong>Utilizações de IA:</strong> registro das ferramentas de IA utilizadas em cada pesquisa.</li>
-<li><strong>Declarações:</strong> geração, revisão e preservação de declarações.</li>
-<li><strong>Backup e dados:</strong> exportação e restauração das informações.</li>
-<li><strong>Como usar:</strong> consulta a este manual.</li>
-<li><strong>Sobre:</strong> informações sobre o projeto e a versão da aplicação.</li>
+<li><strong>Pesquisas:</strong> cadastrar, consultar, editar e excluir pesquisas.</li>
+<li><strong>Utilizações de IA:</strong> registrar, editar e excluir utilizações de ferramentas de IAG e IAP.</li>
+<li><strong>Declarações:</strong> gerar rascunhos, revisar, imprimir ou salvar em PDF e guardar versões históricas.</li>
+<li><strong>Backup e dados:</strong> exportar e restaurar cópias dos registros.</li>
+<li><strong>Como usar:</strong> consultar este manual.</li>
+<li><strong>Sobre:</strong> informações sobre o projeto e a versão.</li>
 </ul>
-<h3>3. Cadastrar uma pesquisa</h3>
+<h3>2. Cadastre uma pesquisa</h3>
 <ol>
-<li>Acesse <strong>Pesquisas</strong>.</li>
-<li>Informe o título da pesquisa, campo obrigatório.</li>
-<li>Opcionalmente, informe o tipo de trabalho acadêmico, a área do conhecimento e uma descrição.</li>
-<li>Clique em <strong>Salvar pesquisa</strong> e confira se ela aparece na listagem.</li>
+<li>Em <strong>Pesquisas</strong>, informe o título, que é obrigatório.</li>
+<li>Se desejar, selecione o tipo de trabalho acadêmico, informe a área do conhecimento e acrescente uma descrição.</li>
+<li>Clique em <strong>Salvar pesquisa</strong> e confira o registro na lista.</li>
+<li>Use <strong>Editar</strong> para alterar os dados. Durante a edição, <strong>Cancelar edição</strong> abandona alterações ainda não salvas.</li>
+<li>Use <strong>Excluir</strong> para remover uma pesquisa. A confirmação é solicitada. A exclusão também remove as utilizações vinculadas, mas não apaga declarações históricas.</li>
 </ol>
-<p>Cadastre uma pesquisa para cada trabalho científico que deseja documentar. As utilizações de IA serão associadas à pesquisa correspondente.</p>
-<h3>4. Registrar uma utilização de IA</h3>
+<h3>3. Registre utilizações de IA</h3>
 <ol>
-<li>Acesse <strong>Utilizações de IA</strong> e selecione a pesquisa relacionada.</li>
-<li>Escolha o tipo de IA: <strong>IAG</strong> (Inteligência Artificial Generativa) ou <strong>IAP</strong> (Inteligência Artificial Preditiva).</li>
-<li>Selecione a ferramenta. Se escolher <strong>Outros</strong>, informe o nome no campo específico.</li>
-<li>Informe o modelo e a versão, quando conhecidos.</li>
-<li>Selecione a fase da pesquisa e descreva a finalidade específica da utilização.</li>
+<li>Em <strong>Utilizações de IA</strong>, selecione a pesquisa e o tipo de IA: <strong>IAG</strong> ou <strong>IAP</strong>.</li>
+<li>Selecione a ferramenta. Se escolher <strong>Outros</strong>, informe o nome no campo adicional.</li>
+<li>Informe modelo (opcional, recomendado) e versão, quando conhecidos.</li>
+<li>Selecione a fase da pesquisa e descreva a finalidade específica. Esses campos são obrigatórios.</li>
 <li>Se desejar, registre a intervenção humana e os procedimentos de verificação e validação.</li>
-<li>Para IAP, responda se o projeto envolve treinamento de modelo. Se não souber, mantenha <strong>Não informado</strong>.</li>
-<li>Clique em <strong>Salvar utilização</strong>.</li>
+<li>Para IAP, informe se o projeto envolve treinamento de modelo: <strong>Sim</strong>, <strong>Não</strong> ou <strong>Não informado</strong>.</li>
+<li>Clique em <strong>Salvar utilização</strong>. Cada ferramenta deve ter seu próprio registro.</li>
 </ol>
-<div class="notice"><strong>Uma ferramenta por registro.</strong> Se a mesma pesquisa utilizar ferramentas diferentes, crie registros separados, vinculados à mesma pesquisa. Classifique a utilização pela atividade efetivamente realizada, não apenas pelo nome comercial da plataforma.</div>
-<h3>5. Gerar uma declaração</h3>
+<p>Os exemplos de finalidade mudam conforme a fase e o tipo de IA. Use <strong>Ver outros exemplos</strong> para consultar sugestões. Elas são referências e não são inseridas automaticamente no campo.</p>
+<p>Classifique a utilização pela atividade efetivamente realizada, não apenas pelo nome comercial da plataforma. Use <strong>Editar</strong> ou <strong>Excluir</strong> na lista para administrar cada registro. A exclusão pede confirmação.</p>
+<h3>4. Gere e revise uma declaração</h3>
 <ol>
-<li>Acesse <strong>Declarações</strong> e selecione a pesquisa.</li>
-<li>Preencha, se necessário, a agência de fomento e o contexto adicional.</li>
-<li>Indique que revisou o conteúdo gerado. A geração fica indisponível enquanto a revisão não estiver concluída.</li>
-<li>Clique em <strong>Gerar rascunho</strong> e leia todo o texto apresentado.</li>
-<li>Confira ferramentas, versões, etapas e finalidades. Corrija ou complemente o texto quando necessário.</li>
+<li>Em <strong>Declarações</strong>, selecione a pesquisa.</li>
+<li>Se aplicável, selecione a agência de fomento e preencha o contexto adicional.</li>
+<li>Em <strong>Revisão do conteúdo gerado</strong>, selecione uma opção que indique revisão concluída. Enquanto <strong>Ainda não revisei</strong> estiver selecionada, a geração fica bloqueada.</li>
+<li>Clique em <strong>Gerar rascunho</strong> e confira todo o texto.</li>
+<li>Edite o texto diretamente na prévia. Confira ferramentas, modelos, versões, etapas e finalidades.</li>
 </ol>
-<p>A declaração é um rascunho para revisão humana. A ferramenta não confirma se as informações estão corretas nem se o documento atende a todas as exigências da instituição, do programa ou do periódico.</p>
-<h3>6. Salvar uma versão histórica</h3>
-<ol>
-<li>Depois de revisar a declaração, clique em <strong>Salvar versão histórica</strong>.</li>
-<li>Confira se ela aparece na área de declarações salvas.</li>
-<li>Consulte posteriormente o texto preservado. Alterações nos registros de utilização não atualizam declarações históricas.</li>
-</ol>
-<p>Se precisar de uma nova declaração, gere e salve uma nova versão.</p>
-<h3>7. Imprimir ou salvar em PDF</h3>
-<ol>
-<li>Na prévia da declaração, clique em <strong>Imprimir / salvar em PDF</strong>.</li>
-<li>Na janela de impressão do navegador, selecione uma impressora ou <strong>Salvar como PDF</strong>.</li>
-<li>Confira a prévia, as margens e o número de páginas antes de salvar.</li>
-</ol>
-<h3>8. Fazer backup dos dados</h3>
-<ol>
-<li>Acesse <strong>Backup e dados</strong>.</li>
-<li>Clique em <strong>Exportar backup JSON</strong> para baixar uma cópia dos registros.</li>
-<li>Para recuperar dados, use <strong>Restaurar backup</strong> e selecione o arquivo JSON anteriormente exportado.</li>
-</ol>
-<div class="notice">Os dados ficam armazenados localmente no navegador, por meio do IndexedDB. Não há conta de usuário nem sincronização em nuvem. Faça backups periódicos e guarde os arquivos em local seguro. O armazenamento local não equivale a criptografia.</div>
-<h3>9. Boas práticas e limites</h3>
+<div class="notice"><strong>Atenção à IAP na versão 0.4.3:</strong> se houver mais de um registro IAP e pelo menos um estiver marcado como treinamento (<strong>Sim</strong>), a declaração pode omitir registros marcados como <strong>Não</strong> ou <strong>Não informado</strong>. Compare o texto com a lista de utilizações e inclua manualmente qualquer registro ausente antes de salvar ou imprimir.</div>
+<h3>5. Imprima e salve versões históricas</h3>
 <ul>
-<li>Registre cada ferramenta separadamente e informe a versão quando estiver disponível.</li>
-<li>Descreva a finalidade de forma específica e registre apenas informações verdadeiras.</li>
-<li>Revise referências, dados, afirmações e análises produzidas com auxílio de IA.</li>
-<li>Não delegue a validação final do conteúdo a outra ferramenta de IA.</li>
-<li>Evite inserir dados pessoais, sigilosos ou confidenciais desnecessários.</li>
+<li>Na prévia do rascunho recém-gerado, use <strong>Imprimir / salvar em PDF</strong> e conclua a operação na janela de impressão do navegador.</li>
+<li>Depois de revisar, use <strong>Salvar versão histórica</strong>. A versão ficará na lista de declarações salvas.</li>
+<li>Use <strong>Visualizar</strong> para consultar uma versão salva. A consulta é somente leitura e não oferece edição, exclusão ou impressão nessa tela.</li>
+<li>As versões históricas preservam o texto e os registros usados na geração. Alterações posteriores nos registros de origem não as atualizam. Gere uma nova versão se precisar de um texto atualizado.</li>
 </ul>
-<p>O Rastro Científico não executa ferramentas de IA, não verifica automaticamente as respostas, não detecta plágio, não apura infrações e não certifica conformidade normativa. A responsabilidade pelo conteúdo final permanece com os pesquisadores. Consulte as normas oficiais e as orientações institucionais aplicáveis à sua pesquisa.</p>
+<h3>6. Faça backup e restaure dados</h3>
+<ol>
+<li>Em <strong>Backup e dados</strong>, clique em <strong>Exportar backup JSON</strong> para salvar uma cópia.</li>
+<li>O arquivo inclui pesquisas, utilizações e declarações históricas.</li>
+<li>Para restaurar, clique em <strong>Restaurar backup</strong>, selecione o arquivo JSON e confirme.</li>
+</ol>
+<p>A restauração mescla os dados: adiciona registros novos e atualiza os que têm o mesmo identificador. Não remove registros atuais que não estejam no arquivo de backup.</p>
+<h3>7. Armazenamento e cuidados</h3>
+<p>Os dados ficam no navegador, por meio do IndexedDB. A versão 0.4.3 não oferece conta, sincronização em nuvem ou colaboração simultânea. O armazenamento local não equivale a criptografia. Faça backups periódicos, proteja os arquivos e evite inserir informações pessoais, sigilosas ou confidenciais desnecessárias.</p>
+<h3>8. Limites e responsabilidade</h3>
+<p>O Rastro Científico não executa ferramentas de IA, não verifica automaticamente a veracidade de respostas, dados ou referências, não detecta plágio e não certifica conformidade normativa. A declaração é um rascunho. A responsabilidade pelo conteúdo final e pela exatidão das informações permanece com os pesquisadores, que devem consultar as orientações aplicáveis à sua pesquisa.</p>
 <p class="muted">Consulte também o <a href="https://github.com/epistemeria/rastro_cientifico/blob/main/docs/manual-de-utilizacao.md" target="_blank" rel="noopener noreferrer">manual completo no GitHub</a>.</p>
 </div>
 </section>
