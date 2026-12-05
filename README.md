@@ -2,7 +2,7 @@
 
 **Edição CNPq | Versão 0.4.4 (candidata à homologação)**
 
-<sub>⬇️ **[Baixar a versão 0.4.3](https://github.com/rodrigonsf/rastro_cientifico/releases/tag/v0.4.3)** · [Instruções de download](DOWNLOAD.md)</sub>
+<sub>⬇️ **[Baixar a versão 0.4.3](https://github.com/epistemeria/rastro_cientifico/releases/tag/v0.4.3)** · [Instruções de download](DOWNLOAD.md)</sub>
 
 Ferramenta de apoio ao registro e à documentação do uso de Inteligência Artificial Generativa (IAG) e Inteligência Artificial Preditiva (IAP) na pesquisa científica.
 
@@ -80,7 +80,7 @@ A Edição Geral não integra a versão 0.4.4.
 ## Repositórios
 
 - [GitLab](https://git.ufrj.br/rodrigonsf/rastro_cientifico)
-- [GitHub](https://github.com/rodrigonsf/rastro_cientifico)
+- [GitHub](https://github.com/epistemeria/rastro_cientifico)
 
 ## Versão
 
