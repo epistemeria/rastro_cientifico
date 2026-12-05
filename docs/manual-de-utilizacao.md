@@ -1,8 +1,8 @@
 # Manual de utilização do Rastro Científico
 
-**Edição CNPq | Versão 0.4.3**
+**Edição CNPq | Versão 0.4.4**
 
-Este manual explica como utilizar as funções disponíveis no Rastro Científico 0.4.3. Ele começa com a aplicação já aberta e não trata de download, instalação ou extração de arquivos.
+Este manual explica como utilizar as funções disponíveis no Rastro Científico 0.4.4. Ele começa com a aplicação já aberta e não trata de download, instalação ou extração de arquivos.
 
 O Rastro Científico organiza pesquisas, registra utilizações de Inteligência Artificial Generativa (IAG) e Inteligência Artificial Preditiva (IAP), prepara rascunhos de declarações e preserva versões históricas. Os dados são mantidos no armazenamento local do navegador.
 
@@ -97,11 +97,11 @@ Excluir uma utilização não apaga declarações históricas já salvas. Essas 
 
 A declaração é um rascunho editável, não um documento automaticamente validado. O sistema não verifica a veracidade das informações nem certifica conformidade com normas, orientações institucionais, exigências de periódicos ou regras de programas de pós-graduação.
 
-### Atenção especial aos registros de IAP na versão 0.4.3
+### Registros de IAP e treinamento de modelos
 
-Na versão 0.4.3 existe uma limitação na composição automática da declaração: se uma pesquisa tiver mais de um registro de IAP e pelo menos um deles estiver marcado como **Sim** para treinamento de modelo, o texto gerado pode apresentar somente os registros marcados como **Sim**, deixando de fora registros marcados como **Não** ou **Não informado**.
+Na versão 0.4.4, a declaração apresenta todos os registros de IAP, inclusive aqueles marcados como **Sim**, **Não** ou **Não informado** para treinamento de modelos. A situação de treinamento é indicada individualmente em cada registro.
 
-Por isso, quando houver registros de IAP, compare a declaração gerada com a lista completa de utilizações da pesquisa. Se algum registro estiver ausente, inclua-o manualmente no rascunho antes de imprimir ou salvar a versão histórica. Não considere a contagem exibida na prévia como substituta dessa conferência.
+Se pelo menos um registro estiver marcado como **Sim**, o texto informa que a hipótese de declaração formal prevista no art. 9º da Portaria CNPq nº 3.004/2026 deve ser avaliada para o projeto e para as atividades efetivamente realizadas. Essa indicação não substitui a análise da incidência normativa pelo pesquisador.
 
 ## 5. Imprima ou salve a declaração em PDF
 
@@ -125,7 +125,7 @@ Depois de revisar o rascunho:
 
 A versão histórica preserva o texto revisado e uma cópia dos registros utilizados na geração. Alterações posteriores nas pesquisas ou utilizações não atualizam essa versão.
 
-Na versão 0.4.3, a consulta histórica é somente leitura: não há controles para editar ou excluir declarações salvas. Para produzir um texto atualizado, gere e salve uma nova versão.
+Na versão 0.4.4, a consulta histórica é somente leitura: não há controles para editar ou excluir declarações salvas. Para produzir um texto atualizado, gere e salve uma nova versão.
 
 ## 7. Exporte e restaure um backup
 
@@ -148,7 +148,7 @@ O backup reúne pesquisas, utilizações de IA e declarações históricas. Port
 
 ## 8. Armazenamento, privacidade e continuidade
 
-Os dados são armazenados localmente no navegador, por meio do IndexedDB. A versão 0.4.3 não oferece conta de usuário, sincronização em nuvem ou colaboração simultânea. Em consequência:
+Os dados são armazenados localmente no navegador, por meio do IndexedDB. A versão 0.4.4 não oferece conta de usuário, sincronização em nuvem ou colaboração simultânea. Em consequência:
 
 - os dados ficam associados ao navegador e ao dispositivo em que foram registrados;
 - limpar os dados do navegador, perder o perfil ou trocar de dispositivo pode tornar os registros inacessíveis;
@@ -177,4 +177,4 @@ A responsabilidade pelo conteúdo final do trabalho e pela exatidão da declara�
 
 ---
 
-**Rastro Científico | Edição CNPq | Manual correspondente à versão 0.4.3**
+**Rastro Científico | Edição CNPq | Manual correspondente à versão 0.4.4**
