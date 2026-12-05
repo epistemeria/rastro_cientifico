@@ -8,7 +8,7 @@ Este manual apresenta o caminho básico para utilizar o Rastro Científico. A fe
 
 1. Baixe e extraia o pacote ZIP da aplicação.
 2. Abra a pasta extraída.
-3. Clique duas vezes no arquivo `index.html` ou abra-o pelo Google Chrome ou Microsoft Edge.
+3. Clique duas vezes no arquivo `index.html` ou abra-o pelo Navegador (Chrome; Edge; Firefox; Safari).
 4. A aplicação será exibida no navegador.
 
 Não é necessário instalar programas adicionais.
