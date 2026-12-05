@@ -287,7 +287,7 @@ function validateBackup(data){
  uniqueIds(data.usages,'utilizações');uniqueIds(declarations,'declarações');
  for(const r of data.researches){if(typeof r.title!=='string'||!r.title.trim())throw new Error('Há pesquisa sem título válido no backup.');}
  for(const u of data.usages){if(typeof u.researchId!=='string'||!researchIds.has(u.researchId))throw new Error('Há utilização vinculada a uma pesquisa ausente no backup.');if(!['IAG','IAP'].includes(u.aiType)||typeof u.tool!=='string'||typeof u.phase!=='string'||typeof u.purpose!=='string')throw new Error('Há utilização com campos obrigatórios inválidos no backup.');}
- for(const d of declarations){if(typeof d.researchId!=='string'||!researchIds.has(d.researchId)||typeof d.researchTitle!=='string'||typeof d.generatedAt!=='string'||!Array.isArray(d.snapshot??[]))throw new Error('Há declaração histórica com estrutura inválida no backup.');}
+ for(const d of declarations){if(typeof d.researchId!=='string'||typeof d.researchTitle!=='string'||typeof d.generatedAt!=='string'||!Array.isArray(d.snapshot??[]))throw new Error('Há declaração histórica com estrutura inválida no backup.');}
  return {researches:data.researches,usages:data.usages,declarations};
 }
 function importBackupAtomically(records){return new Promise((resolve,reject)=>{const tx=db.transaction(['researches','usages','declarations'],'readwrite');for(const [name,items] of Object.entries(records)){const os=tx.objectStore(name);for(const item of items)os.put(item);}tx.oncomplete=()=>resolve();tx.onabort=()=>reject(tx.error||new Error('A restauração foi cancelada. Nenhum registro foi confirmado.'));tx.onerror=()=>reject(tx.error||new Error('Falha na transação de restauração.'));});}
